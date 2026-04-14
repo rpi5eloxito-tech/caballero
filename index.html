@@ -1,0 +1,263 @@
+<!doctype html><html><head></head><body><!doctype html>
+<html lang="es">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Teatre La Gorga - Cartelera</title>
+	<style type="text/css">
+		:root {
+			--red: #c0392b;
+			--dark: #1a1a1a;
+		}
+
+		body {
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			margin: 0;
+			background: #f4f4f4;
+			color: #333;
+		}
+
+		.container {
+			max-width: 1100px;
+			margin: auto;
+			padding: 0 20px;
+		}
+
+		header {
+			background: white;
+			border-bottom: 4px solid var(--red);
+			padding: 15px 0;
+			text-align: center;
+		}
+
+		.logo {
+			font-weight: bold;
+			font-size: 1.5rem;
+			color: var(--dark);
+		}
+
+		.logo span {
+			color: var(--red);
+		}
+
+		/* HERO CON TU FOTO DE POSTIMAGES */
+		.hero {
+			height: 450px;
+			background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('https://i.postimg.cc/j2t1VTPw/Gemini-Generated-Image-mj1iy6mj1iy6mj1i.png');
+			background-size: cover;
+			background-position: center;
+			display: flex;
+			align-items: center;
+			text-align: center;
+			color: white;
+		}
+
+		.hero-content {
+			width: 100%;
+			padding: 20px;
+		}
+
+		.hero h1 {
+			font-size: 3rem;
+			margin: 0;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+			gap: 25px;
+			margin: 40px 0;
+		}
+
+		.card {
+			background: white;
+			border-radius: 10px;
+			overflow: hidden;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+			display: flex;
+			flex-direction: column;
+		}
+
+		.card-img {
+			height: 180px;
+			background-size: cover;
+			background-position: center;
+		}
+
+		.card-body {
+			padding: 15px;
+			flex-grow: 1;
+		}
+
+		.price-tag {
+			color: var(--red);
+			font-weight: bold;
+			font-size: 1.1rem;
+		}
+
+		.btn-main {
+			background: var(--red);
+			color: white;
+			border: none;
+			padding: 12px 25px;
+			border-radius: 5px;
+			cursor: pointer;
+			font-weight: bold;
+		}
+
+		.btn-outline {
+			width: 100%;
+			border: 2px solid var(--red);
+			color: var(--red);
+			background: none;
+			padding: 10px;
+			border-radius: 5px;
+			cursor: pointer;
+			font-weight: bold;
+			margin-top: 10px;
+		}
+
+		.modal {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0.85);
+			z-index: 100;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.modal-content {
+			background: white;
+			padding: 30px;
+			border-radius: 15px;
+			width: 90%;
+			max-width: 400px;
+			position: relative;
+		}
+
+		#map {
+			display: grid;
+			grid-template-columns: repeat(10, 1fr);
+			gap: 6px;
+			margin: 20px 0;
+		}
+
+		.seat {
+			height: 22px;
+			border-radius: 4px;
+			background: #2ecc71;
+			cursor: pointer;
+		}
+
+		.seat.selected {
+			background: #f1c40f;
+		}
+	</style>
+</head>
+
+<body>
+
+	<header>
+		<div class="container">
+			<div class="logo">TEATRE <span>LA GORGA</span></div>
+		</div>
+	</header>
+
+	<section class="hero">
+		<div class="hero-content">
+			<h1>El Caballero de Olmedo</h1>
+			<p>Cl&aacute;sico, pasi&oacute;n y honor en Palam&oacute;s</p>
+			<button class="btn-main" onclick="openM()">Comprar Entradas</button>
+		</div>
+	</section>
+
+	<main class="container">
+		<h2 style="margin-top:30px">Pr&oacute;ximas Funciones</h2>
+		<div class="grid">
+			<article class="card">
+				<div class="card-img"
+					style="background-image: url('https://i.postimg.cc/j2t1VTPw/Gemini-Generated-Image-mj1iy6mj1iy6mj1i.png');">
+				</div>
+				<div class="card-body">
+					<h3>El Caballero de Olmedo</h3>
+					<p>Teatro Cl&aacute;sico</p>
+					<p class="price-tag">5,00 &euro; / 2,50 &euro;</p>
+					<button class="btn-outline" onclick="openM()">Reservar</button>
+				</div>
+			</article>
+
+			<article class="card">
+				<div class="card-img"
+					style="background-image: url('https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=500');">
+				</div>
+				<div class="card-body">
+					<h3>Noche de Jazz</h3>
+					<p>M&uacute;sica en directo</p>
+					<p class="price-tag">5,00 &euro;</p>
+					<button class="btn-outline">M&aacute;s info</button>
+				</div>
+			</article>
+
+			<article class="card">
+				<div class="card-img"
+					style="background-image: url('https://images.unsplash.com/photo-1503945438517-f65904a52ce6?w=500');">
+				</div>
+				<div class="card-body">
+					<h3>El Reino M&aacute;gico</h3>
+					<p>Infantil</p>
+					<p class="price-tag">2,50 &euro;</p>
+					<button class="btn-outline">M&aacute;s info</button>
+				</div>
+			</article>
+
+			<article class="card">
+				<div class="card-img"
+					style="background-image: url('https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=500');">
+				</div>
+				<div class="card-body">
+					<h3>Gala de Danza</h3>
+					<p>Ballet Profesional</p>
+					<p class="price-tag">5,00 &euro;</p>
+					<button class="btn-outline">M&aacute;s info</button>
+				</div>
+			</article>
+		</div>
+	</main>
+
+	<div id="modal" class="modal">
+		<div class="modal-content">
+			<h3 style="margin:0">Elige tus asientos</h3>
+			<div id="map"></div>
+			<p>Total: <span id="total">0.00</span> &euro;</p>
+			<button class="btn-main" style="width:100%" onclick="location.reload()">Confirmar</button>
+			<button onclick="closeM()" style="margin-top:10px; background:none; border:none; cursor:pointer">Cerrar</button>
+		</div>
+	</div>
+
+	<script>
+		function openM() { document.getElementById('modal').style.display = 'flex'; renderS(); }
+    function closeM() { document.getElementById('modal').style.display = 'none'; }
+    function renderS() {
+        const m = document.getElementById('map');
+        if(m.innerHTML!=="") return;
+        for(let i=0; i<30; i++) {
+            let s = document.createElement('div');
+            s.className = 'seat';
+            s.onclick = () => { s.classList.toggle('selected'); calc(); };
+            m.appendChild(s);
+        }
+    }
+    function calc() {
+        let n = document.querySelectorAll('.selected').length;
+        document.getElementById('total').innerText = (n * 5).toFixed(2);
+    }
+	</script>
+
+</body>
+
+</html></body><html>
